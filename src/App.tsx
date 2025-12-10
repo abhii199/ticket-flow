@@ -7,7 +7,7 @@ const App = () => {
   const [tickets, setTickets] = useState([])
 
   const addTicket = (customer) => {
-    
+    setTickets([...tickets, {...customer, id: Date.now(), status: 'waiting'}])
   }
   const updateStatus = (id, newStatus) => {
 
@@ -24,7 +24,7 @@ const App = () => {
         </header>
 
         <main className=''>
-          <Form />
+          <Form onAdd={addTicket}/>
           <List />
         </main>  
       
