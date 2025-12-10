@@ -3,17 +3,26 @@ import List from './components/List'
 import { useState } from 'react'
 
 const App = () => {
+  type Ticket = {
+    name: string
+    issue: string
+    id: number
+    status: 'waiting' | 'in-progress' | 'resolved'
+  }  
 
-  const [tickets, setTickets] = useState([])
+  const [tickets, setTickets] = useState<Ticket[]>([]);
 
-  const addTicket = (customer) => {
-    setTickets([...tickets, {...customer, id: Date.now(), status: 'waiting'}])
+  const addTicket = (customer: Omit<Ticket, 'id' | 'status'>) => {
+    setTickets([...tickets, { ...customer, id: Date.now(), status: 'waiting' }]);
   }
-  const updateStatus = (id, newStatus) => {
-
+  const updateStatus = (id: number, newStatus: Ticket['status']) => {
+    setTickets(tickets.map(customer => {
+      return customer.id === id ? {...customer, status: newStatus} : customer
+    }))
   }
-  const removeTicket = (id) => {
 
+  const removeTicket = (id: number) => {
+    setTickets(tickets.filter(customer => customer.id !== id))
   }
 
   return (
