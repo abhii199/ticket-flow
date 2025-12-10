@@ -1,6 +1,6 @@
 import Form from './components/Form'
 import List from './components/List'
-import { useState } from 'react'
+import { useState,useEffect } from 'react'
 
 export type Ticket = {
   name: string
@@ -8,8 +8,25 @@ export type Ticket = {
   id: number
   status: 'waiting' | 'in-progress' | 'resolved'
 }  
+
+const getInitialTickets = (): Ticket[] => {
+  const stored = localStorage.getItem('tickets');
+  if (stored) {
+    try {
+      return JSON.parse(stored);
+    } catch {
+      return [];
+    }
+  }
+  return [];
+};
+
 const App = () => {
-  const [tickets, setTickets] = useState<Ticket[]>([]);
+  const [tickets, setTickets] = useState<Ticket[]>(getInitialTickets);
+
+  useEffect(() => {
+    localStorage.setItem('tickets', JSON.stringify(tickets));
+  }, [tickets]);
 
   const addTicket = (customer: Omit<Ticket, 'id' | 'status'>) => {
     setTickets([...tickets, { ...customer, id: Date.now(), status: 'waiting' }]);
