@@ -38,7 +38,7 @@ const Form: React.FC<FormProps> = ({ onAdd }) => {
         value={issue}
         onChange={(e) => setIssue(e.target.value)}
         className="w-full px-4 py-2 border border-gray-300 rounded-md"
-      >
+        >
         <option value="">Select Service</option>
         <option value="consultataion">Consultation</option>
         <option value="payment">Payment</option>
