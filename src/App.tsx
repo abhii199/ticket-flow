@@ -1,11 +1,34 @@
-import React from 'react'
-import { Button } from './components/ui/button'
+import Form from './components/Form'
+import List from './components/List'
+import { useState } from 'react'
 
 const App = () => {
+
+  const [tickets, setTickets] = useState([])
+
+  const addTicket = (customer) => {
+    
+  }
+  const updateStatus = (id, newStatus) => {
+
+  }
+  const removeTicket = (id) => {
+
+  }
+
   return (
-    <div>
-      <Button variant='destructive'>Click Me</Button>
-    </div>    
+      <div className=''>
+        <header>
+          <h1 className='text-6xl text-center mt-[60px]'>Ticket Management System</h1>
+          <p className='text-center mt-4 text-2xl text-slate-400'>Manage your tickets efficiently and effortlessly</p>  
+        </header>
+
+        <main className=''>
+          <Form />
+          <List />
+        </main>  
+      
+      </div>
   )
 }
 
