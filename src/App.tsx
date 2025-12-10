@@ -9,7 +9,7 @@ export type Ticket = {
   status: 'waiting' | 'in-progress' | 'resolved'
 }  
 const App = () => {
-  const [tickets, setTickets] = useState<Ticket[]>([4]);
+  const [tickets, setTickets] = useState<Ticket[]>([]);
 
   const addTicket = (customer: Omit<Ticket, 'id' | 'status'>) => {
     setTickets([...tickets, { ...customer, id: Date.now(), status: 'waiting' }]);
