@@ -12,7 +12,7 @@ const List: React.FC<prop> = ({queue, onUpdateStatus, onRemove}) => {
       case 'waiting': return 'text-red-400 font-semibold'
       case 'in-progress': return 'text-blue-500 font-semibold'
       case 'resolved': return 'text-green-500 font-semibold'
-      default: return 'text-oklch(0.8798 0.0534 91.7893);'
+      default: return 'text-oklch(0.8798 0.0534 91.7893, font-semibold);'
     }
   }
 
@@ -24,7 +24,7 @@ const List: React.FC<prop> = ({queue, onUpdateStatus, onRemove}) => {
       ): (
         <div>
           {queue.map((customer) => (
-            <div key={customer.id} className="bg-slate-700 flex justify-between mb-4 p-1 border  rounded-lg">
+            <div key={customer.id} className="bg-slate-700 flex justify-between mb-4 p-1 border rounded-lg">
               <div className="p-1 items-center pl-4">
                 <h2 className="font-semibold text-xl">{customer.name}</h2>
                 <p className="text-slate-400 text-lg" >{customer.issue}</p>
@@ -43,7 +43,7 @@ const List: React.FC<prop> = ({queue, onUpdateStatus, onRemove}) => {
                     Serve
                   </Button>
                 )}
-                <Button size='lg' variant={'destructive'} className='' onClick={() => onRemove(customer.id)}>Remove</Button>
+                <Button size='lg' variant={'destructive'} onClick={() => onRemove(customer.id)}>Remove</Button>
               </div>
             </div>
           ))}

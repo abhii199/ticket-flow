@@ -25,24 +25,24 @@ const Form: React.FC<FormProps> = ({ onAdd }) => {
         <h2 className="text-2xl font-bold mb-4 text-center">Add to queue</h2>
         <div>
           <input
+          className="w-full px-4 py-2 border border-gray-300 rounded-md"
           placeholder="Customer's name"
           value={name}
           onChange={(e) => setName(e.target.value)}
           type="text"
-          className="w-full px-4 py-2 border border-gray-300 rounded-md"
           />
         </div>
 
       <div>
         <select
+        className="w-full px-4 py-2 border border-gray-300 rounded-md"
         value={issue}
         onChange={(e) => setIssue(e.target.value)}
-        className="w-full px-4 py-2 border border-gray-300 rounded-md"
         >
-        <option value="">Select Service</option>
-        <option value="consultataion">Consultation</option>
-        <option value="payment">Payment</option>
-        <option value="service">Service</option>
+          <option value="">Select Service</option>
+          <option value="consultataion">Consultation</option>
+          <option value="payment">Payment</option>
+          <option value="service">Service</option>
         </select>
       </div>
       <Button
